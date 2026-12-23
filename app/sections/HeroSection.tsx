@@ -1,44 +1,43 @@
-import Image from "next/image";
+import { Github, Mail } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
+import { email, git } from "../projects";
+import SectionNav from "./SectionNav";
 
-interface HeroSectionProps {
-  introductions: string[];
-  yearsOfExperience: number;
-}
-
-const HeroSection: React.FC<HeroSectionProps> = ({
-  introductions,
-  yearsOfExperience,
-}) => {
+export default function HeroSection() {
   return (
-    <div className="flex flex-col-reverse md:flex-row items-center gap-10">
-      <div className="flex-1 space-y-8">
-        <div className="space-y-2">
-          <p className="text-foreground font-d2coding whitespace-nowrap">
-            Backend Developer | {yearsOfExperience} 년차
-          </p>
+    <aside id="hero">
+      <div className="profile-top">
+        <div className="terminal">
+          <b>&gt;_</b> hongsc0125
         </div>
-        <h1 className="text-5xl md:text-6xl font-paperlogy tracking-tight whitespace-nowrap">
-          홍 성 철
-        </h1>
-        <div className="space-y-3 text-lg text-foreground font-d2coding">
-          {introductions.map((intro, index) => (
-            <p key={index} className="hover:text-primary transition-colors">
-              {intro}
-            </p>
-          ))}
-        </div>
+        <ThemeToggle />
       </div>
-      <div className="flex-1 flex justify-center">
-        <Image
-          src="/images/me.png"
-          alt="sungchul hong"
-          width={250}
-          height={250}
-          className="rounded-full shadow-lg hover:shadow-xl transition-shadow"
-        />
+      <h1>
+        홍성철<span>.</span>
+      </h1>
+      <div className="jobtitle">Backend Developer</div>
+      <p>
+        회사에서는 시스템과 시스템을 잇는 연계 시스템을 개발하고, 개인
+        서비스 깹터기와 스코어2를 직접 만들어 운영합니다.
+      </p>
+      <SectionNav
+        items={[
+          { id: "about", label: "소개" },
+          { id: "operations", label: "운영 중인 서비스" },
+          { id: "projects", label: "사이드 프로젝트" },
+          { id: "experience", label: "경력" },
+          { id: "skills", label: "기술 스택" },
+          { id: "contact", label: "연락처" },
+        ]}
+      />
+      <div className="links">
+        <a href={git} target="_blank" rel="noopener noreferrer">
+          <Github size={20} strokeWidth={1.8} aria-hidden /> GitHub
+        </a>
+        <a href={"mailto:" + email}>
+          <Mail size={20} strokeWidth={1.8} aria-hidden /> 이메일
+        </a>
       </div>
-    </div>
+    </aside>
   );
-};
-
-export default HeroSection;
+}

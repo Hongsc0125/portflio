@@ -2,6 +2,15 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Windows 작업 경로는 `C:\1_workspace\portflio`다. 저장소의 `yarn.lock`을 사용해 의존성을 복원한다.
+
+```powershell
+Set-Location C:\1_workspace\portflio
+corepack yarn install --frozen-lockfile
+corepack yarn build
+corepack yarn start
+```
+
 First, run the development server:
 
 ```bash
